@@ -30,8 +30,12 @@ app.use(express.json());
 // Роздача HTML форм
 app.get('/RegisterForm.html', (req, res) => res.sendFile(path.join(__dirname, 'RegisterForm.html')));
 app.get('/SearchForm.html', (req, res) => res.sendFile(path.join(__dirname, 'SearchForm.html')));
+// Віддаємо файл документації для Swagger з дозволом CORS
+app.get('/api-docs', (req, res) => {
+  res.header("Access-Control-Allow-Origin", "*"); // Дозволяємо доступ з будь-якого порту
+  res.sendFile(path.join(__dirname, 'swagger.json'));
+});
 
-// POST /register - Збереження в Базу Даних
 app.post('/register', upload.single('photo'), async (req, res) => {
   const { inventory_name, description } = req.body;
   

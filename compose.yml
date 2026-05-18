@@ -1,20 +1,19 @@
-version: '3.8'
-
 services:
+  # 1. Твій сервер
   app:
     build: .
     ports:
       - "3000:3000"
-      - "9229:9229" # Порт для дебаггера
+      - "9229:9229"
     volumes:
-      - .:/app # Підключаємо папку для live-reload
+      - .:/app
       - /app/node_modules
     env_file:
       - .env
     depends_on:
       - db
     command: npm run dev
-
+  # 2. База даних
   db:
     image: postgres:15
     environment:
@@ -24,4 +23,23 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql # Скрипт ініціалізації
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # 3. Візуальна панель для бази даних (pgAdmin)
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=root
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    
+  # 4. Красива документація для API (Swagger)
+  swagger-ui:
+    image: swaggerapi/swagger-ui
+    ports:
+      - "8080:8080"
+    environment:
+      - URL=http://localhost:3000/api-docs # (якщо налаштувати цей шлях в Node.js)

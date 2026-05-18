@@ -1,0 +1,32 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API Інвентаризації",
+    "version": "1.0.0",
+    "description": "Документація для лабораторної роботи"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Локальний сервер"
+    }
+  ],
+  "paths": {
+    "/inventory": {
+      "get": {
+        "summary": "Отримати список усього інвентарю",
+        "responses": {
+          "200": { "description": "Успішне отримання даних" }
+        }
+      }
+    },
+    "/register": {
+      "post": {
+        "summary": "Реєстрація нового пристрою",
+        "responses": {
+          "201": { "description": "Пристрій успішно створено" }
+        }
+      }
+    }
+  }
+}
